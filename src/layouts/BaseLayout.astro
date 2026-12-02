@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE_NAME, BOOKING_URL, PLAUSIBLE_DOMAIN, WORKER_ENDPOINT, ADRESSE } from '../config';
+import { SITE_NAME, BOOKING_URL, PLAUSIBLE_DOMAIN, GA_MESS_ID, WORKER_ENDPOINT, ADRESSE } from '../config';
 import { defaultLang, type UiKey, type Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
 import CookieBanner from '../components/CookieBanner.astro';
@@ -52,12 +52,12 @@ const nav: [string, UiKey][] = [
   */}
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://assets.apollo.io https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://admin.scopera.ai https://api.scopera.ai https://www.googletagmanager.com https://assets.apollo.io https://aplo-evnt.com https://plausible.io; frame-src https://api.scopera.ai https://playground.scopera.ai; form-action 'self' https://admin.scopera.ai; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://assets.apollo.io https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://admin.scopera.ai https://api.scopera.ai https://www.googletagmanager.com https://assets.apollo.io https://aplo-evnt.com https://plausible.io https://*.google-analytics.com https://*.analytics.google.com; frame-src https://api.scopera.ai https://playground.scopera.ai; form-action 'self' https://admin.scopera.ai; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
   />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <!-- Google Tag Manager: laedt erst nach Einwilligung im Cookie-Banner (siehe CookieBanner.astro) -->
-  <script is:inline>
+  <!-- Google Tag Manager und Google Analytics: laden erst nach Einwilligung im Cookie-Banner (siehe CookieBanner.astro) -->
+  <script is:inline define:vars={{ gaMessId: GA_MESS_ID }}>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('consent', 'default', {
@@ -69,12 +69,19 @@ const nav: [string, UiKey][] = [
     window.scoperaLoadGTM = function () {
       if (window.scoperaGtmLoaded) return;
       window.scoperaGtmLoaded = true;
-      gtag('consent', 'update', {
-        'ad_storage': 'granted',
-        'analytics_storage': 'granted',
-        'ad_user_data': 'granted',
-        'ad_personalization': 'granted'
-      });
+      // Nur Analyse: Der Banner fragt nicht nach Werbung, die ad_*-Werte bleiben auf 'denied'.
+      gtag('consent', 'update', { 'analytics_storage': 'granted' });
+      if (gaMessId) {
+        gtag('js', new Date());
+        gtag('config', gaMessId, {
+          'allow_google_signals': false,
+          'allow_ad_personalization_signals': false
+        });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaMessId;
+        document.head.appendChild(ga);
+      }
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
       new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
       j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=

@@ -22,7 +22,7 @@ const base = import.meta.env.BASE_URL;
   <section style="padding: 88px 0;">
     <div class="wrap rechtstext">
       <h1 style="font-size: clamp(30px, 5vw, 44px);">Privacy Policy</h1>
-      <p class="soft">Last updated: November 2026</p>
+      <p class="soft">Last updated: December 2026</p>
       <p>This policy describes how ADVANIS AG processes personal data when you visit our website www.scopera.ai and when you use the SCOPERA platform: the web application at app.scopera.ai and your workspace addresses (e.g. your-company.scopera.ai), the customer portal (portal.scopera.ai), the public playground (playground.scopera.ai), the interface for AI clients (mcp.scopera.ai) and the mobile app. SCOPERA is a brand of ADVANIS AG. This policy follows the Swiss Federal Act on Data Protection (FADP) and, where applicable, the EU General Data Protection Regulation (GDPR).</p>
 
       <p>For a plain-language overview of where your data lives, who can look inside and what stays traceable, see <a href={`${base}en/governance/`}>Governance</a>.</p>
@@ -61,8 +61,9 @@ const base = import.meta.env.BASE_URL;
       <p>To evaluate where on a page people click, we additionally assign each click to a coarse grid: 20 fields across, 50 down. Only the field number is stored, together with the page and one of three screen size classes (mobile, tablet, desktop). The exact pixel value is not stored and cannot be derived from the field number. These details too are stored without any link to your session and without an IP address, so they cannot be attributed to a person.</p>
       <p>We do not record pointer movement, screen recordings or anything you type into form fields.</p>
 
-      <h3>Google Tag Manager and company identification (only with your consent)</h3>
-      <p>Through Google Tag Manager, we load additional measurement and marketing tools when needed, currently the service Apollo to identify which company is visiting our site. These tools only load after you accept in the cookie banner. We store your choice locally in your browser (localStorage), not as a cookie. This processing may involve data outside Switzerland and the EU. You can give or withdraw consent at any time via "Cookie settings" in the footer. Withdrawal takes effect going forward; tools already loaded keep running until the next page load.</p>
+      <h3>Google Analytics, Google Tag Manager and company identification (only with your consent)</h3>
+      <p>With your consent, we use Google Analytics 4 to understand how our website is used. Google receives, among other things, the pages you visit, the page you came from, interactions such as scrolling and clicks on external links, details about your device and browser, the approximate location derived from your IP address and a random identifier. This identifier is stored in cookies (<code>_ga</code> and <code>_ga_…</code>) and recognises your browser on a later visit. We have switched off Google's advertising features. Google may process the data in the USA.</p>
+      <p>Through Google Tag Manager, we load additional measurement and marketing tools when needed, currently the service Apollo to identify which company is visiting our site. Google Analytics and these tools only load after you accept in the cookie banner. We store your choice locally in your browser (localStorage), not as a cookie. This processing may involve data outside Switzerland and the EU. You can give or withdraw consent at any time via "Cookie settings" in the footer. Withdrawal takes effect going forward; tools already loaded keep running until the next page load. Cookies already set remain stored until they expire; you can delete them in your browser.</p>
 
       <p>If Apollo identifies a company and that visit reaches a defined threshold of business interest, we send a summary back to that company's record in our Apollo account: the calculated score, the time of the last visit and the list of pages visited. This happens at most once per day per company. Your IP address, the session identifier and the details from the click evaluation are not sent back. The feedback relates to the company, not to you as a person.</p>
 
@@ -109,7 +110,7 @@ const base = import.meta.env.BASE_URL;
       <h2 id="cookies">5. Cookies and browser storage</h2>
 
       <h3>Website</h3>
-      <p>The website itself sets no cookies. In your browser's local storage we keep your choice in the cookie banner and the light or dark design; in session storage, the identifier for visit data (see section 3). Google Tag Manager and Apollo only load after your consent; they may set their own cookies.</p>
+      <p>Without your consent, the website sets no cookies. In your browser's local storage we keep your choice in the cookie banner and the light or dark design; in session storage, the identifier for visit data (see section 3). Google Analytics, Google Tag Manager and Apollo only load after your consent. Google Analytics sets the cookies <code>_ga</code> and <code>_ga_…</code> with a lifetime of up to two years; Apollo may set its own cookies.</p>
 
       <h3>Platform</h3>
       <p>On the platform we only set cookies needed to operate it, none for analytics or advertising:</p>
@@ -136,7 +137,7 @@ const base = import.meta.env.BASE_URL;
             <tr><td>Microsoft Azure</td><td>Hosting of all platform data (database, files, application, logs) and of the images in embedded banners</td><td>Switzerland (Switzerland North region)</td></tr>
             <tr><td>GitHub (GitHub Pages)</td><td>Hosting of the website</td><td>USA/worldwide</td></tr>
             <tr><td>Cloudflare</td><td>Delivery of the website, contact form, Christmas campaign wish lists and visit data on our own infrastructure, name resolution, bot protection for public forms</td><td>worldwide</td></tr>
-            <tr><td>Google (Tag Manager)</td><td>Loading further tools, only with consent</td><td>USA</td></tr>
+            <tr><td>Google (Analytics, Tag Manager)</td><td>Evaluating website usage and loading further tools, only with consent</td><td>USA</td></tr>
             <tr><td>Apollo (assets.apollo.io, aplo-evnt.com, api.apollo.io)</td><td>Company identification and feedback to the company record, only with consent</td><td>USA</td></tr>
             <tr><td>OpenAI</td><td>AI features, speech recognition, help search</td><td>USA</td></tr>
             <tr><td>Anthropic</td><td>AI features</td><td>USA</td></tr>
@@ -165,6 +166,7 @@ const base = import.meta.env.BASE_URL;
             <tr><td>Contact form inquiries</td><td>30 days until processed</td></tr>
             <tr><td>Wish lists from the Christmas campaign (with name, company, email address)</td><td>until the campaign is completed, no later than 31.12.2027</td></tr>
             <tr><td>Website visit data (session)</td><td>30 minutes after the last activity</td></tr>
+            <tr><td>Usage data in Google Analytics (only with consent)</td><td>at most 14 months, then only aggregated statistics</td></tr>
             <tr><td>Form rate-limit counter (IP address only as a hash)</td><td>1 hour</td></tr>
             <tr><td>Sign-in attempts</td><td>90 days</td></tr>
             <tr><td>Change log (with IP address)</td><td>12 months</td></tr>
