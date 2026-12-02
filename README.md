@@ -36,7 +36,8 @@ npm run check      # Typ- und Template-Pruefung
 - **Anwendungsfälle** (`/de/use-cases/`, `/en/use-cases/`): sechs Beispiele aus [src/data/beispiele.ts](src/data/beispiele.ts), je mit eigener Seite. Es sind dieselben, mit denen die Bühne der Spielwiese einsteigt. Dort liest sie kein Crawler (Rahmen, im Browser gerendert), darum stehen sie hier als Text. Prompt und Schritte stammen aus der Plattform (`advanis-ai-paas`, `playground.stage.examples.*`): Wer ein Beispiel ändert oder ergänzt, zieht beide Repos nach.
 - **Sprung in die Spielwiese:** `/de/playground/?example=<id>` reicht das Beispiel an den Rahmen weiter, die Bühne beginnt damit.
 - **Strukturierte Daten:** `Organization` im BaseLayout, `SoftwareApplication` auf Produkt und Spielwiese, `HowTo` und `BreadcrumbList` je Anwendungsfall, `ItemList` in der Übersicht, `FAQPage` auf der FAQ.
-- **[public/llms.txt](public/llms.txt)** fasst die Seite für KI-Crawler zusammen (Englisch). Eine neue Seite gehört dort hinein.
+- **Strukturierte Daten der Insights:** `Article` mit Bild, Änderungsdatum und Adresse aus [src/components/InsightSeite.astro](src/components/InsightSeite.astro). Wer einen Artikel inhaltlich überarbeitet, setzt `updatedDate` im Frontmatter. Das Datum geht auch als `lastmod` in die Sitemap.
+- **`/llms.txt`** fasst die Seite für KI-Crawler zusammen (Englisch) und entsteht beim Build aus [src/pages/llms.txt.ts](src/pages/llms.txt.ts). Anwendungsfälle und Insights kommen von selbst hinein. Eine neue feste Seite gehört dort in einen der Abschnitte.
 - Die Spielwiese selbst (`playground.scopera.ai`) verweist per Canonical auf die Spielwiese-Seite hier.
 
 ## Bewegung und 3D
@@ -103,4 +104,12 @@ sonst blockiert der Browser ihn stillschweigend.
 
 ## Konventionen
 
-Schweizer Hochdeutsch, kein «ß», keine em-Dashes in `src/`. Tonalitaet nach ADVANIS-Styleguide: direkt, keine Superlative, keine Floskeln.
+Schweizer Hochdeutsch, kein «ß», keine em-Dashes in `src/`. Tonalitaet nach ADVANIS-Styleguide: direkt, keine Superlative, keine Floskeln. Die vollständigen Regeln stehen in [CLAUDE.md](CLAUDE.md), das Muster für Insights in [.claude/skills/insight-schreiben/SKILL.md](.claude/skills/insight-schreiben/SKILL.md).
+
+## Prüfungen
+
+`npm run build` prüft vor und nach dem Build und bricht bei einem Fehler ab. Das gilt auch für den Deploy.
+
+- [scripts/check-content.mjs](scripts/check-content.mjs): kein «ß» im Quelltext, keine Gedankenstriche in den Inhalten, jeder Insight in DE und EN mit vollständigem Frontmatter und gleichem Datum. Längen von Titel und Description sind im Bestand Warnungen.
+- [scripts/check-dist.mjs](scripts/check-dist.mjs): interne Links führen zu vorhandenen Seiten, jede Seite hat ihr Gegenstück in der anderen Sprache, strukturierte Daten sind lesbar, `llms.txt` nennt jede englische Seite.
+- [scripts/check-seo-pr.mjs](scripts/check-seo-pr.mjs) im Workflow `seo-leitplanken`: nur für Pull Requests aus Zweigen `claude/seo-*` (Sichtbarkeits-Routine). Erlaubt sind nur Dateien unter `src/content/insights/`, höchstens ein neuer Artikel, kein Löschen. Der Workflow läuft vom Stand auf `main`, ein Pull Request kann ihn also nicht abschwächen.

@@ -8,4 +8,13 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
+      - run: npm run check
+      # Inhaltsprüfung, Build und Prüfung des Ergebnisses (siehe scripts/).
       - run: npm run build
+      # Vorschau für die Freigabe: das gebaute Ergebnis als Artefakt des Pull Requests.
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: vorschau
+          path: dist/
+          retention-days: 14

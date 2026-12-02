@@ -1,0 +1,66 @@
+---
+// Ein Insight-Artikel, für beide Sprachen. Die Seiten unter
+// src/pages/{de,en}/insights/[slug].astro sind nur Hüllen.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang; a: CollectionEntry<'insights'> }
+const { lang, a } = Astro.props;
+const { Content } = await render(a);
+const base = import.meta.env.BASE_URL;
+const text = {
+  de: { datum: 'de-CH', sprache: 'de-CH', zurueck: '← Alle Insights' },
+  en: { datum: 'en-GB', sprache: 'en', zurueck: '← All Insights' },
+}[lang];
+const datumFmt = new Intl.DateTimeFormat(text.datum, { day: 'numeric', month: 'long', year: 'numeric' });
+const adresse = new URL(Astro.url.pathname, Astro.site).href;
+// Vorschaubild für geteilte Links und für die Article-Daten: das Titelbild in 1200 px Breite.
+// Ohne Titelbild bleibt das Standardbild des Layouts.
+const vorschau = a.data.cover ? (await getImage({ src: a.data.cover, width: 1200, format: 'jpg' })).src : undefined;
+const geaendert = a.data.updatedDate ?? a.data.pubDate;
+---
+<BaseLayout title={`${a.data.title} | SCOPERA.`} description={a.data.description} image={vorschau} ogType="article">
+  {a.data.cover ? (
+    <section style="padding: 88px 0 0; border-bottom: none;">
+      <div class="wrap">
+        <div class="split-reihe">
+          <div class="split-bild">
+            <Image src={a.data.cover} alt={a.data.coverAlt ?? ''} />
+          </div>
+          <div class="split-text">
+            <p class="eyebrow">{datumFmt.format(a.data.pubDate)}</p>
+            <h1 style="font-size: clamp(28px, 4vw, 40px); margin: 10px 0 0;">{a.data.title}</h1>
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section style="padding: 88px 0 40px;">
+      <div class="wrap" style="max-width: 760px;">
+        <p class="eyebrow">{datumFmt.format(a.data.pubDate)}</p>
+        <h1 style="font-size: clamp(30px, 5vw, 48px);">{a.data.title}</h1>
+      </div>
+    </section>
+  )}
+  <section style="border-bottom: none;">
+    <div class="wrap" style="max-width: 760px; font-size: 17px;">
+      <Content />
+      <p style="margin-top: 40px;"><a href={`${base}${lang}/insights/`}>{text.zurueck}</a></p>
+    </div>
+  </section>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: a.data.title,
+    description: a.data.description,
+    url: adresse,
+    mainEntityOfPage: adresse,
+    ...(vorschau ? { image: [new URL(vorschau, Astro.site).href] } : {}),
+    datePublished: a.data.pubDate.toISOString(),
+    dateModified: geaendert.toISOString(),
+    inLanguage: text.sprache,
+    author: { '@type': 'Organization', name: 'SCOPERA' },
+    publisher: { '@type': 'Organization', name: 'SCOPERA' },
+  })} />
+</BaseLayout>
