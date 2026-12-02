@@ -22,7 +22,7 @@ const base = import.meta.env.BASE_URL;
   <section style="padding: 88px 0;">
     <div class="wrap rechtstext">
       <h1 style="font-size: clamp(30px, 5vw, 44px);">Datenschutzerklärung</h1>
-      <p class="soft">Stand: November 2026</p>
+      <p class="soft">Stand: Dezember 2026</p>
       <p>Diese Erklärung beschreibt, wie die ADVANIS AG Personendaten bearbeitet, wenn du unsere Webseite www.scopera.ai besuchst und wenn du die Plattform SCOPERA nutzt: die Webanwendung unter app.scopera.ai und die Adressen deines Arbeitsbereichs (z. B. deine-firma.scopera.ai), das Kundenportal (portal.scopera.ai), die öffentliche Spielwiese (playground.scopera.ai), die Schnittstelle für KI-Clients (mcp.scopera.ai) und die mobile App. SCOPERA ist eine Marke der ADVANIS AG. Die Erklärung richtet sich nach dem Schweizer Datenschutzgesetz (DSG) und, soweit anwendbar, nach der EU-Datenschutz-Grundverordnung (DSGVO).</p>
 
       <p>Eine verständliche Übersicht dazu, wo deine Daten liegen, wer hineinsehen kann und was nachvollziehbar bleibt, findest du unter <a href={`${base}de/governance/`}>Governance</a>.</p>
@@ -61,8 +61,9 @@ const base = import.meta.env.BASE_URL;
       <p>Für eine Auswertung, an welchen Stellen einer Seite geklickt wird, ordnen wir jeden Klick zusätzlich einem groben Raster zu: 20 Felder in der Breite, 50 in der Höhe. Gespeichert wird allein die Feldnummer, zusammen mit der Seite und einer von drei Bildschirmgrössenklassen (mobil, Tablet, Desktop). Der genaue Pixelwert wird nicht gespeichert und lässt sich aus der Feldnummer nicht zurückrechnen. Auch diese Angaben speichern wir ohne Bezug zu deiner Sitzung und ohne IP-Adresse, sie sind daher keiner Person zuzuordnen.</p>
       <p>Wir erfassen keine Mauszeigerbewegungen, keine Bildschirmaufzeichnungen und keine Eingaben in Formularfelder.</p>
 
-      <h3>Google Tag Manager und Firmenerkennung (nur mit deiner Einwilligung)</h3>
-      <p>Über Google Tag Manager binden wir bei Bedarf weitere Mess- und Marketing-Werkzeuge ein, aktuell den Dienst Apollo zur Erkennung, welche Firma unsere Seite besucht. Diese Werkzeuge laden erst, nachdem du im Cookie-Banner zugestimmt hast. Deine Wahl speichern wir lokal in deinem Browser (localStorage), nicht als Cookie. Dabei können Daten ausserhalb der Schweiz und der EU bearbeitet werden. Du kannst deine Zustimmung jederzeit über «Cookie-Einstellungen» im Footer erteilen oder widerrufen. Ein Widerruf wirkt für die Zukunft; bereits geladene Werkzeuge laufen bis zum nächsten Seitenaufruf weiter.</p>
+      <h3>Google Analytics, Google Tag Manager und Firmenerkennung (nur mit deiner Einwilligung)</h3>
+      <p>Mit deiner Einwilligung nutzen wir Google Analytics 4, um zu verstehen, wie unsere Webseite genutzt wird. Google erhält dabei unter anderem die besuchten Seiten, die Seite, von der du kommst, Interaktionen wie Scrollen und Klicks auf externe Links, Angaben zu Gerät und Browser, den aus der IP-Adresse abgeleiteten ungefähren Standort und eine zufällige Kennung. Diese Kennung steht in Cookies (<code>_ga</code> und <code>_ga_…</code>) und erkennt deinen Browser bei einem späteren Besuch wieder. Die Werbefunktionen von Google haben wir ausgeschaltet. Google kann die Daten in den USA bearbeiten.</p>
+      <p>Über Google Tag Manager binden wir bei Bedarf weitere Mess- und Marketing-Werkzeuge ein, aktuell den Dienst Apollo zur Erkennung, welche Firma unsere Seite besucht. Google Analytics und diese Werkzeuge laden erst, nachdem du im Cookie-Banner zugestimmt hast. Deine Wahl speichern wir lokal in deinem Browser (localStorage), nicht als Cookie. Dabei können Daten ausserhalb der Schweiz und der EU bearbeitet werden. Du kannst deine Zustimmung jederzeit über «Cookie-Einstellungen» im Footer erteilen oder widerrufen. Ein Widerruf wirkt für die Zukunft; bereits geladene Werkzeuge laufen bis zum nächsten Seitenaufruf weiter. Bereits gesetzte Cookies bleiben bis zu ihrem Ablauf gespeichert, du kannst sie in deinem Browser löschen.</p>
 
       <p>Erkennt Apollo eine Firma und erreicht deren Besuch eine festgelegte Schwelle an geschäftlichem Interesse, melden wir eine Zusammenfassung an das Firmenkonto in unserem Apollo-Bestand zurück: die errechnete Punktzahl, den Zeitpunkt des letzten Besuchs und die Liste der besuchten Seiten. Je Firma geschieht das höchstens einmal täglich. Nicht zurück fliessen deine IP-Adresse, die Sitzungskennung und die Angaben aus der Klickauswertung. Die Rückmeldung bezieht sich auf die Firma, nicht auf dich als Person.</p>
 
@@ -109,7 +110,7 @@ const base = import.meta.env.BASE_URL;
       <h2 id="cookies">5. Cookies und Speicher im Browser</h2>
 
       <h3>Webseite</h3>
-      <p>Die Webseite selbst setzt keine Cookies. Im lokalen Speicher deines Browsers merken wir uns deine Wahl im Cookie-Banner und das helle oder dunkle Design, im Sitzungsspeicher die Kennung für die Besuchsdaten (siehe Abschnitt 3). Erst nach deiner Zustimmung laden Google Tag Manager und Apollo; diese können eigene Cookies setzen.</p>
+      <p>Ohne deine Zustimmung setzt die Webseite keine Cookies. Im lokalen Speicher deines Browsers merken wir uns deine Wahl im Cookie-Banner und das helle oder dunkle Design, im Sitzungsspeicher die Kennung für die Besuchsdaten (siehe Abschnitt 3). Erst nach deiner Zustimmung laden Google Analytics, Google Tag Manager und Apollo. Google Analytics setzt die Cookies <code>_ga</code> und <code>_ga_…</code> mit einer Laufzeit von bis zu zwei Jahren, Apollo kann eigene Cookies setzen.</p>
 
       <h3>Plattform</h3>
       <p>Auf der Plattform setzen wir nur Cookies, die für den Betrieb nötig sind, und keine zur Analyse oder Werbung:</p>
@@ -136,7 +137,7 @@ const base = import.meta.env.BASE_URL;
             <tr><td>Microsoft Azure</td><td>Hosting aller Plattform-Daten (Datenbank, Dateien, Anwendung, Protokolle) und der Bilder in eingebetteten Bannern</td><td>Schweiz (Region Schweiz Nord)</td></tr>
             <tr><td>GitHub (GitHub Pages)</td><td>Hosting der Webseite</td><td>USA/weltweit</td></tr>
             <tr><td>Cloudflare</td><td>Auslieferung der Webseite, Kontaktformular, Wunschzettel der Weihnachtsaktion und Besuchsdaten auf eigener Infrastruktur, Namensauflösung, Schutz öffentlicher Formulare vor Bots</td><td>weltweit</td></tr>
-            <tr><td>Google (Tag Manager)</td><td>Einbindung weiterer Werkzeuge, nur mit Einwilligung</td><td>USA</td></tr>
+            <tr><td>Google (Analytics, Tag Manager)</td><td>Auswertung der Webseitennutzung und Einbindung weiterer Werkzeuge, nur mit Einwilligung</td><td>USA</td></tr>
             <tr><td>Apollo (assets.apollo.io, aplo-evnt.com, api.apollo.io)</td><td>Firmenerkennung und Rückmeldung zum Firmenkonto, nur mit Einwilligung</td><td>USA</td></tr>
             <tr><td>OpenAI</td><td>KI-Funktionen, Spracherkennung, Hilfe-Suche</td><td>USA</td></tr>
             <tr><td>Anthropic</td><td>KI-Funktionen</td><td>USA</td></tr>
@@ -165,6 +166,7 @@ const base = import.meta.env.BASE_URL;
             <tr><td>Kontaktanfragen über das Formular</td><td>30 Tage bis zur Bearbeitung</td></tr>
             <tr><td>Wunschzettel der Weihnachtsaktion (mit Name, Firma, E-Mail-Adresse)</td><td>bis zum Abschluss der Aktion, spätestens 31.12.2027</td></tr>
             <tr><td>Besuchsdaten der Webseite (Sitzung)</td><td>30 Minuten nach der letzten Aktivität</td></tr>
+            <tr><td>Nutzungsdaten in Google Analytics (nur mit Einwilligung)</td><td>höchstens 14 Monate, danach nur noch zusammengefasste Statistiken</td></tr>
             <tr><td>Zähler der Formular-Drossel (IP-Adresse nur als Hashwert)</td><td>1 Stunde</td></tr>
             <tr><td>Anmeldeversuche</td><td>90 Tage</td></tr>
             <tr><td>Änderungsprotokoll (mit IP-Adresse)</td><td>12 Monate</td></tr>

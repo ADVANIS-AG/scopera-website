@@ -46,7 +46,8 @@ Erlaubte externe Origins und warum:
 
 | Origin | Wofür |
 |---|---|
-| `www.googletagmanager.com` | Google Tag Manager |
+| `www.googletagmanager.com` | Google Tag Manager und Google-Analytics-Skript |
+| `*.google-analytics.com`, `*.analytics.google.com` | Messaufrufe von Google Analytics 4 (nur nach Einwilligung) |
 | `assets.apollo.io` | Apollo-Tracker-Script (via GTM geladen) |
 | `aplo-evnt.com` | Apollo-Tracking-Endpunkte |
 | `admin.scopera.ai` | Kontaktformular und Besucher-Beacon (Cloudflare Worker) |

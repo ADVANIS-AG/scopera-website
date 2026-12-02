@@ -23,5 +23,6 @@ export const ADRESSE = 'Bahnhofplatz 17, 8400 Winterthur';
 export const UID = 'CHE-105.625.544';
 export const HR_NUMMER = 'CH-020.4.003.168-4';
 export const PLAUSIBLE_DOMAIN = '';                     // leer = Analytics deaktiviert; z.B. scopera.ai
+export const GA_MESS_ID = 'G-LC2EGW6NJ3';              // Google Analytics 4, laedt erst nach Einwilligung; leer = deaktiviert
 export const WORKER_ENDPOINT = 'https://admin.scopera.ai';
 export const TURNSTILE_SITE_KEY = '';                   // leer = keine Spam-Pruefung im Formular; Public Site Key von Cloudflare Turnstile (nicht der Secret Key!)
